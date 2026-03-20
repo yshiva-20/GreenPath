@@ -1,0 +1,207 @@
+.hospital-dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.hospital-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* No Trip */
+.no-trip {
+  text-align: center;
+  padding: var(--space-3xl);
+}
+
+.no-trip-icon {
+  color: var(--text-muted);
+  margin-bottom: var(--space-lg);
+  opacity: 0.4;
+}
+
+.no-trip h2 {
+  font-size: 1.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.no-trip p {
+  color: var(--text-muted);
+  max-width: 450px;
+  margin: 0 auto var(--space-lg);
+  line-height: 1.6;
+}
+
+.no-trip-hint {
+  padding: 12px 20px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  display: inline-block;
+}
+
+/* ETA Banner */
+.eta-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-lg) var(--space-xl);
+  background: linear-gradient(135deg, rgba(239,68,68,0.12), rgba(59,130,246,0.08));
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: var(--radius-lg);
+  animation: siren 3s ease-in-out infinite;
+}
+
+.eta-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.eta-siren {
+  width: 16px;
+  height: 16px;
+  background: var(--emergency-red);
+  border-radius: 50%;
+  animation: pulse-glow 1s ease-in-out infinite;
+}
+
+.eta-heading {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: white;
+}
+
+.eta-subtext {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.eta-right {
+  text-align: right;
+}
+
+.eta-number {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: white;
+  line-height: 1;
+  animation: countdown-pulse 2s ease-in-out infinite;
+}
+
+.eta-min {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Progress */
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.progress-pct {
+  color: var(--green-bright);
+  font-weight: 700;
+}
+
+/* Card Header */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-lg);
+}
+
+/* Columns */
+.hospital-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+/* Patient Details */
+.patient-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.detail-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.detail-value {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.detail-value.highlight {
+  color: var(--emergency-red);
+}
+
+/* Prep List */
+.prep-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.prep-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: all var(--transition-base);
+}
+
+.prep-item.prep-done {
+  background: rgba(16, 185, 129, 0.08);
+  color: var(--green-bright);
+}
+
+.prep-icon-done {
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.prep-icon-pending {
+  color: var(--text-muted);
+  opacity: 0.4;
+  flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+  .hospital-cols { grid-template-columns: 1fr; }
+  .eta-banner { flex-direction: column; text-align: center; gap: var(--space-md); }
+  .eta-left { flex-direction: column; }
+}

@@ -1,0 +1,246 @@
+.driver-dashboard {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.driver-layout {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.driver-left {
+  position: sticky;
+  top: var(--space-xl);
+}
+
+/* Patient Form */
+.patient-form h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
+  margin-bottom: var(--space-lg);
+  color: var(--text-primary);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.form-group.full-width {
+  grid-column: span 2;
+}
+
+/* Start Trip Button */
+.start-trip-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  transition: all var(--transition-base);
+}
+
+.start-trip-btn.active {
+  background: linear-gradient(135deg, var(--emergency-red), #b91c1c);
+  box-shadow: 0 4px 30px var(--emergency-red-glow);
+}
+
+.start-trip-btn.active:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px var(--emergency-red-glow);
+}
+
+.start-trip-btn.disabled {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.btn-pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--emergency-red);
+  animation: pulse-ring 2s ease-out infinite;
+  pointer-events: none;
+}
+
+.start-trip-btn.disabled .btn-pulse-ring { display: none; }
+
+/* Trip Status */
+.trip-status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.live-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background: linear-gradient(90deg, rgba(239,68,68,0.15), rgba(59,130,246,0.15));
+  border: 1px solid rgba(239,68,68,0.3);
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--emergency-red);
+  animation: siren 2s ease-in-out infinite;
+  color: white;
+}
+
+.live-dot {
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+  animation: pulse-glow 1s ease-in-out infinite;
+}
+
+/* ETA Card */
+.eta-card {
+  text-align: center;
+  padding: var(--space-xl);
+  background: rgba(16, 185, 129, 0.05) !important;
+  border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+.eta-card svg {
+  color: var(--green);
+  margin-bottom: var(--space-sm);
+}
+
+.eta-time {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: var(--space-xs);
+}
+
+.eta-value {
+  font-family: 'Outfit', sans-serif;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: var(--green-bright);
+  animation: countdown-pulse 2s ease-in-out infinite;
+}
+
+.eta-unit {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.eta-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-md);
+}
+
+/* Status Cards */
+.status-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+}
+
+.mini-stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: var(--space-md) !important;
+}
+
+.mini-stat-value {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.mini-stat-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.text-green { color: var(--green); }
+.text-amber { color: var(--amber); }
+.text-blue { color: var(--emergency-blue); }
+.text-purple { color: var(--purple); }
+
+/* Patient Summary */
+.patient-summary h4 {
+  font-size: 0.95rem;
+  margin-bottom: var(--space-sm);
+}
+
+.patient-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* Stop Button */
+.stop-trip-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: var(--radius-md);
+  color: #fca5a5;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all var(--transition-base);
+}
+
+.stop-trip-btn:hover {
+  background: rgba(239, 68, 68, 0.2);
+}
+
+/* Map Card */
+.map-card {
+  overflow: hidden;
+}
+
+.map-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: var(--space-md);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.map-header .badge {
+  margin-left: auto;
+}
+
+@media (max-width: 1024px) {
+  .driver-layout {
+    grid-template-columns: 1fr;
+  }
+  .driver-left {
+    position: static;
+  }
+}
